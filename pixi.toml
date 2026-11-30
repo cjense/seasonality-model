@@ -10,6 +10,8 @@ version = "0.1.0"
 seasonality-model = ["cuda"]
 # CPU-only environment for running locally (e.g. on a Mac)
 local = ["cpu"]
+# SHAP dashboard for run_rf.py (explainerdashboard); see rf_dashboard.py
+dashboard = { features = ["dashboard"], no-default-feature = true }
 
 [tasks]
 
@@ -32,16 +34,39 @@ scikit-learn = ">=1.9.1,<2"
 
 [pypi-dependencies]
 geoshapley = ">=0.2.0.0, <0.3"
+dash-shap = { git = "https://github.com/DrakeCaraker/dash-shap", branch = "main" }
 
 [feature.cuda]
 platforms = ["linux-64-cuda"]
 
 [feature.cuda.dependencies]
-xgboost = { version = ">=3.4.2,<4", build = "cuda*" }
+xgboost = { version = ">=2.0.0,<3.1", build = "cuda*" }
 nccl = { version = "*", channel = "conda-forge" }
 
 [feature.cpu]
 platforms = ["osx-arm64"]
 
 [feature.cpu.dependencies]
-xgboost = { version = ">=3.4.2,<4", build = "cpu*" }
+xgboost = { version = ">=2.0.0,<3.1", build = "cpu*" }
+
+# explainerdashboard needs numpy<2.4, which conflicts with the main numpy pin,
+# so it lives in its own environment that skips the default dependencies.
+[feature.dashboard]
+platforms = ["osx-arm64"]
+
+[feature.dashboard.dependencies]
+python = "3.12.*"
+numpy = "<2.4"
+pandas = ">=2.2,<3"
+scikit-learn = "*"
+shap = "*"
+matplotlib = "*"
+s3fs = "*"
+pyarrow = "*"
+tabulate = "*"
+
+[feature.dashboard.pypi-dependencies]
+explainerdashboard = ">=0.5.8,<0.6"
+
+[feature.dashboard.tasks]
+rf-dashboard = "python rf_dashboard.py"
