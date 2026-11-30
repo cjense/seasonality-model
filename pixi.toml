@@ -2,7 +2,7 @@
 authors = ["Claire <clairej735@gmail.com>"]
 channels = ["rapidsai", "nvidia", "conda-forge"]
 name = "seasonality-model"
-platforms = [{ name = "linux-64-cuda", platform = "linux-64", cuda = "12" }, "osx-arm64"]
+platforms = [{ name = "linux-64-cuda", platform = "linux-64", cuda = "12" }, "linux-64", "osx-arm64"]
 version = "0.1.0"
 
 [environments]
@@ -52,7 +52,7 @@ xgboost = { version = ">=2.0.0,<3.1", build = "cpu*" }
 # explainerdashboard needs numpy<2.4, which conflicts with the main numpy pin,
 # so it lives in its own environment that skips the default dependencies.
 [feature.dashboard]
-platforms = ["osx-arm64"]
+platforms = ["osx-arm64", "linux-64"]
 
 [feature.dashboard.dependencies]
 python = "3.12.*"
